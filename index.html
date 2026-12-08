@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gestion de la technologie : OPT et MRP — Livre interactif IHEC Carthage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="extra.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ===================== TOP BAR ===================== -->
+  <div id="topbar">
+    <div class="brand">
+      <img class="crest" src="logo-ihec.png" alt="IHEC">
+      <span>Gestion de la technologie : OPT et MRP — IHEC Carthage</span>
+    </div>
+    <div id="progress-wrap">
+      <div id="progress-track"><div id="progress-fill"></div></div>
+      <div id="progress-label" class="ui-sans">0%</div>
+    </div>
+    <div class="tools">
+      <button class="icon-btn" id="btn-toc" title="Table des matières"></button>
+      <button class="icon-btn" id="btn-glossary" title="Glossaire"></button>
+      <button class="icon-btn" id="btn-flash" title="Flashcards"></button>
+      <button class="icon-btn" id="btn-quiz" title="Quiz final"></button>
+    </div>
+  </div>
+
+  <!-- ===================== STAGE / BOOK ===================== -->
+  <div id="stage">
+    <div class="nav-arrow left" id="nav-prev" title="Page précédente"></div>
+
+    <div id="book-shadow"></div>
+    <div id="book">
+      <div id="page-left" class="page-base"></div>
+      <div id="page-right" class="page-base"></div>
+      <div id="spine"></div>
+      <div id="turn-page">
+        <div class="turn-face front"></div>
+        <div class="turn-face back"></div>
+      </div>
+    </div>
+
+    <div class="nav-arrow right" id="nav-next" title="Page suivante"></div>
+  </div>
+
+  <!-- ===================== CHAPTER RAIL ===================== -->
+  <div id="chapter-rail"></div>
+</div>
+
+<!-- ===================== MODAL: TOC ===================== -->
+<div class="modal-backdrop" id="modal-toc">
+  <div class="modal-card">
+    <button class="modal-close" data-close="modal-toc">✕</button>
+    <h3>Table des matières</h3>
+    <ul class="toc-list" id="toc-list"></ul>
+  </div>
+</div>
+
+<!-- ===================== MODAL: GLOSSARY ===================== -->
+<div class="modal-backdrop" id="modal-glossary">
+  <div class="modal-card">
+    <button class="modal-close" data-close="modal-glossary">✕</button>
+    <h3>Glossaire</h3>
+    <input class="glossary-search" id="glossary-search" placeholder="Rechercher un terme…" />
+    <div id="glossary-list"></div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: FLASHCARDS ===================== -->
+<div class="modal-backdrop" id="modal-flash">
+  <div class="modal-card">
+    <button class="modal-close" data-close="modal-flash">✕</button>
+    <h3>Flashcards</h3>
+    <div id="flash-stage">
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-inner">
+          <div class="flashcard-face front" id="flash-front"></div>
+          <div class="flashcard-face back" id="flash-back"></div>
+        </div>
+      </div>
+      <div class="flash-controls">
+        <button class="secondary" id="flash-prev">◀ Précédent</button>
+        <span class="flash-progress" id="flash-progress">1 / 19</span>
+        <button id="flash-next">Suivant ▶</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: QUIZ ===================== -->
+<div class="modal-backdrop" id="modal-quiz">
+  <div class="modal-card">
+    <button class="modal-close" data-close="modal-quiz">✕</button>
+    <h3>Quiz final</h3>
+    <div id="quiz-body"></div>
+  </div>
+</div>
+
+<script src="extra.js"></script>
+<script src="bundle.js"></script>
+</body>
+</html>
